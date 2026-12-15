@@ -1,0 +1,42 @@
+# Reusable AI SDLC toolkit
+
+Copy this directory into a repository to adopt a shared workflow for planning, implementing, reviewing, testing, and releasing changes. The core works with the repository's existing tools and checks. Select technology packs and tool adapters as needed.
+
+## Quick start
+
+1. Copy this entire directory, including its [license](LICENSE), to `docs/ai-sdlc/` at a reviewed source revision. The toolkit's relative links also work if you choose another location.
+2. Copy [the profile template](profile-template.md) to `docs/ai-sdlc-profile.md` and fill in the repository's owners, check commands, and policy links. Select only the packs and adapters you use. A core-only project can leave both lists empty.
+3. Add the following to your existing agent instructions, such as a root `AGENTS.md`. Adjust the paths if you chose a different location. Keep essential local rules in those instructions.
+
+   ```markdown
+   ## Development workflow
+
+   Read [the AI SDLC core](docs/ai-sdlc/core-workflows.md) and
+   [the repository profile](docs/ai-sdlc-profile.md) before planning a change.
+   Use the profile's check commands and load the pack or adapter guidance
+   when its trigger applies.
+   ```
+
+4. From a clean checkout, confirm the agent reads the instructions and run a real check from the profile. See the [import and update procedure](composition-and-distribution.md) for checks that apply when you add integrations.
+
+## Toolkit contents
+
+| Layer | Owns | Example |
+| --- | --- | --- |
+| [Portable core](core-workflows.md) | How to plan, implement, review, threat-model, verify, release, and recover | A fresh reviewer checks every significant phase, against the exact candidate and acceptance criteria |
+| [Technology packs](packs-and-adapters.md#technology-packs) | Guidance for validating a stack or capability | A Postgres pack covers actual runtime roles, upgrade migrations, and restore verification |
+| [Tool adapters](packs-and-adapters.md#tool-adapters) | How to connect the workflow to a specific tool | Codex instruction files, independent reviewer roles, or a required CI check |
+| [Repository profile template](profile-template.md) | A place to map the shared workflow to local rules, checks, owners, and tools | Name the test command and who owns its result |
+| [Import and update procedure](composition-and-distribution.md) | How to copy, pin, override, update, and verify the toolkit | Review an update in a PR and run the affected local checks |
+| [Worked CLI example](examples/linecount/README.md) | A runnable example with a filled profile, a routine fix, and a significant change | Follow the review and gate decisions for a new output format |
+
+The core covers [gate decisions and exceptions](core-workflows.md#gate-decisions-and-exceptions), [coding-agent permissions](core-workflows.md#coding-agent-permissions), and [dependency and vulnerability maintenance](core-workflows.md#dependency-maintenance-and-vulnerability-response).
+
+The toolkit includes Markdown guidance and a standalone Python example. Packs and adapters describe optional integrations that each repository can configure using its own tooling.
+
+### Quick placement rule
+
+- **Core** if it applies to a CLI, a web app, and a service. Example of a shared requirement is recording which exact version a reviewer inspected.
+- **Pack** if it applies only after you choose a technology or capability. For example, compare an approved browser capability to Baseline and test the fallback.
+- **Adapter** if it depends on a tool's file format, event names, or permissions. For example, map a local end-of-turn hint to Codex `Stop`.
+- **Repository profile** if it names a business rule, actual check command, environment, provider account, service limit, legal obligation, or release decision. Keep the filled profile beside the project documentation, outside the copied toolkit.
