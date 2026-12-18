@@ -7,7 +7,7 @@ Copy this template outside the shared toolkit. Replace the prompts with local pa
 | Field | Local value |
 | --- | --- |
 | Maintainer and decision owner | Team or role responsible for policy and exceptions |
-| Optional SDLC wiki | Skill source and revision, installed path, approved brief location, visibility, update authority and stale-source check |
+| Optional SDLC wiki | Skill source and revision, installed path, approved brief location, visibility, on-request or standing permission, editing triggers, privacy checklist, stale-source check and one-line outcome |
 | Toolkit import | Source URL and exact revision, installed path, and last verification date |
 | Agent instructions | Path to the root instruction file and any scoped instructions |
 | Project policy | Links to conventions, acceptance criteria, or other rules that govern changes |

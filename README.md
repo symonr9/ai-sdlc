@@ -4,7 +4,13 @@ Copy this directory into a repository to adopt a shared workflow for planning, i
 
 ## Optional LLM wiki skill
 
-Copy the complete [sdlc-wiki skill](skills/sdlc-wiki/SKILL.md) to a supported project skill directory such as `.agents/skills/sdlc-wiki/`. Record the reviewed revision, destination and brief policy in the [profile](profile-template.md). Context rechecks a recurring answer, Learn proposes a focused update and Lint reports drift. The skill also works directly from source documents without a wiki.
+Copy the complete [sdlc-wiki skill](skills/sdlc-wiki/SKILL.md) to a supported project skill directory such as `.agents/skills/sdlc-wiki/`. Record the reviewed revision, destination and brief policy in the [profile](profile-template.md). Context rechecks a recurring answer and Lint reports drift. Both are read-only. Learn updates verified answers on request or under standing permission. Every use ends with a one-line change summary or a brief reason for no change.
+
+To enable automatic upkeep, adapt this instruction in the consuming repository's shared agent instructions.
+
+> Before finishing edits that change a decision, workflow, regression lesson or cited evidence, use sdlc-wiki to check and update affected briefs in the approved wiki directory. Apply the privacy checklist before writing public text and review the final diff before publication. Skip uncertain claims and unchanged answers. Respect read-only tasks. Report the wiki outcome in one short line. This authorizes local edits only.
+
+The skill also works directly from source documents without a wiki.
 
 Before adopting it, run the disposable example in the skill. Check whether a fresh lookup with the brief saves effort over reading the same sources directly. Keep project facts, private material and authorization rules in the consuming repository.
 
