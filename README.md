@@ -2,6 +2,12 @@
 
 Copy this directory into a repository to adopt a shared workflow for planning, implementing, reviewing, testing, and releasing changes. The core works with the repository's existing tools and checks. Select technology packs and tool adapters as needed.
 
+## Optional LLM wiki skill
+
+Copy the complete [sdlc-wiki skill](skills/sdlc-wiki/SKILL.md) to a supported project skill directory such as `.agents/skills/sdlc-wiki/`. Record the reviewed revision, destination and brief policy in the [profile](profile-template.md). Context rechecks a recurring answer, Learn proposes a focused update and Lint reports drift. The skill also works directly from source documents without a wiki.
+
+Before adopting it, run the disposable example in the skill. Check whether a fresh lookup with the brief saves effort over reading the same sources directly. Keep project facts, private material and authorization rules in the consuming repository.
+
 ## Quick start
 
 1. Copy this entire directory, including its [license](LICENSE), to `docs/ai-sdlc/` at a reviewed source revision. The toolkit's relative links also work if you choose another location.
