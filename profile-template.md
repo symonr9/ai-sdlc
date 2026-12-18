@@ -22,6 +22,8 @@ Copy this template outside the shared toolkit. Replace the prompts with local pa
 
 Record which gates are required and when. Link the policy for pre-existing failures, the independent human review path if allowed, and the place to record gate decisions and exceptions. Name who can approve an exception and which requirements cannot be waived.
 
+For [test-driven development and regression fixes](testing-and-regressions.md), link the existing suites and their focused commands. Name where maintainers record common pitfalls and link back to the check that prevents each one.
+
 ## Coding-agent permissions
 
 | Field | Local value |

@@ -24,6 +24,7 @@ Copy this directory into a repository to adopt a shared workflow for planning, i
 | Layer | Owns | Example |
 | --- | --- | --- |
 | [Portable core](core-workflows.md) | How to plan, implement, review, threat-model, verify, release, and recover | A fresh reviewer checks every significant phase, against the exact candidate and acceptance criteria |
+| [Test-driven development and regressions](testing-and-regressions.md) | How to prove changed behavior, keep tests focused, and prevent repeat bugs | Extend a nearby regression test and show it fails on the baseline and passes with the fix |
 | [Technology packs](packs-and-adapters.md#technology-packs) | Guidance for validating a stack or capability | A Postgres pack covers actual runtime roles, upgrade migrations, and restore verification |
 | [Tool adapters](packs-and-adapters.md#tool-adapters) | How to connect the workflow to a specific tool | Codex instruction files, independent reviewer roles, or a required CI check |
 | [Repository profile template](profile-template.md) | A place to map the shared workflow to local rules, checks, owners, and tools | Name the test command and who owns its result |
