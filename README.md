@@ -31,6 +31,8 @@ Before adopting it, run the disposable example in the skill. Check whether a fre
 
 4. From a clean checkout, confirm the agent reads the instructions and run a real check from the profile. See the [import and update procedure](composition-and-distribution.md) for checks that apply when you add integrations.
 
+5. Optionally [install the agent crew](crew/README.md) and choose local reporting preferences. Keep the default neutral for shared work.
+
 ## Toolkit contents
 
 | Layer | Owns | Example |
