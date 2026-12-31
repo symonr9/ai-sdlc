@@ -25,6 +25,7 @@ test('release commands are caught from ordinary shell entry points', () => {
     'cross-env APP_VARIANT=production eas build', 'dotenv -e .env -- eas submit', 'bundle exec fastlane release',
     'npx -c "eas build"', 'OUT="$(eas build --json)"', 'yarn workspace mobile eas build', '{ eas build; }',
     "# don't build yet\neas build\necho 'done'", "bash <<'EOF'\neas build\nEOF", 'npm test 2>&1 | tail; eas build',
+    'grep -q x <<< "$OUT" && echo y\neas build', 'cat <<\\EOF\nhi\nEOF\neas build',
     'eas config', 'eas env:list', 'C:\\tools\\eas.cmd build',
   ]) assert.equal(isReleaseCommand(command), true, command);
 });

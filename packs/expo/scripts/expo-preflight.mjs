@@ -40,7 +40,7 @@ const isObject = (value) => value !== null && typeof value === 'object' && !Arra
 
 function git(root, args) {
   try {
-    return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+    return execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1024 ** 3, stdio: ['ignore', 'pipe', 'ignore'] })
       .split('\0').filter(Boolean);
   } catch {
     return null; // Not a checkout, or git is missing.
@@ -78,8 +78,14 @@ export function runPreflight(root, { configPath } = {}) {
   const dependencies = { ...pkg.dependencies, ...pkg.devDependencies };
   const dynamicConfig = ['app.config.js', 'app.config.ts', 'app.config.cjs', 'app.config.mjs'].find((file) => existsSync(at(file)));
 
-  const staticFile = ['app.config.json', 'app.json'].find((file) => existsSync(at(file)));
-  const staticJson = staticFile ? readJson(at(staticFile)) : {};
+  let staticFile = ['app.config.json', 'app.json'].find((file) => existsSync(at(file)));
+  let staticJson = {};
+  try {
+    if (staticFile) staticJson = readJson(at(staticFile));
+  } catch (error) {
+    if (!configPath) throw error;
+    staticFile = undefined; // Expo resolved it, so the resolved config is enough.
+  }
   const staticConfig = staticJson.expo ?? staticJson;
   let config;
   if (configPath) config = readJson(configPath);
@@ -144,7 +150,15 @@ export function runPreflight(root, { configPath } = {}) {
         // Platform lists replace the shared list instead of adding to it.
         const own = platform === 'ios' ? autolinking.apple ?? autolinking.ios : autolinking.android;
         const fromSource = own?.buildFromSource ?? autolinking.buildFromSource ?? [];
-        if (!fromSource.some((entry) => new RegExp(`^(?:${entry})$`).test(name))) {
+        if (!Array.isArray(fromSource)) throw new Error('expo.autolinking buildFromSource in package.json must be a list.');
+        const matches = (entry) => {
+          try {
+            return new RegExp(`^(?:${entry})$`).test(name);
+          } catch {
+            throw new Error(`expo.autolinking buildFromSource in package.json has an invalid pattern: ${entry}`);
+          }
+        };
+        if (!fromSource.some(matches)) {
           add('warn', 'patched-prebuilt', `patches/${file} changes ${platform} code, but ${name} is not in expo.autolinking buildFromSource for ${platform}. A precompiled copy would ignore the patch.`);
         }
       }
@@ -218,7 +232,7 @@ export function runPreflight(root, { configPath } = {}) {
         add('error', 'locale-file', error.message);
         continue;
       }
-      const apple = Object.keys(strings).filter((key) => /^(?:CFBundle|NS[A-Z])/.test(key));
+      const apple = Object.keys(strings ?? {}).filter((key) => /^(?:CFBundle|NS[A-Z])/.test(key));
       if (apple.length) add('error', 'locale-platform', `The ${locale} locale has Apple keys at the top level (${apple.join(', ')}). They reach Android and can fail its release lint. Move them under "ios".`);
     }
   }

@@ -69,9 +69,10 @@ Complete the toolkit [quick start](../../README.md#quick-start) first. These ste
 
 The preflight checker reports errors and warnings. An error is a setting that breaks a release or a tracked file that holds a secret. A warning needs a decision, and `--strict` makes warnings fail too. It looks for secrets only by file name and in the app's own folder, so keep a separate secret scanner. It does not run Expo Doctor, compile native code, or contact EAS, so a clean result means only that these known mistakes are absent.
 
-The release guard reads ordinary commands and follows `package.json` scripts, including after `cd` or `--prefix`. It allows common read-only EAS commands and blocks the rest, including credential and environment commands. Treat it as a reminder, for three reasons.
+The release guard reads ordinary commands and follows `package.json` scripts, including after `cd` or `--prefix`. It allows common read-only EAS commands and blocks the rest, including credential and environment commands. Treat it as a reminder, for four reasons.
 
-- It does not follow shell script files, `make`, other task runners, wildcard script names, or a script chosen by workspace name.
+- It blocks every Fastlane lane, because it cannot tell which ones release. Edit the script if an agent needs a test lane.
+- It does not follow shell script files, `make`, wrapper programs it does not know, other task runners, wildcard script names, or a script chosen by workspace name.
 - It cannot see a release that starts when someone pushes a commit or tag, or runs a CI workflow.
 - It fails open. If the path is wrong, Node is missing, the hook times out, or the input is unreadable, the command runs.
 

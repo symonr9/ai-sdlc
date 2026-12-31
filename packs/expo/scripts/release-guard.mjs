@@ -83,8 +83,13 @@ export function parseCommands(text) {
         index++;
       } else if (char === '#' && word === null) {
         while (index < text.length && text[index] !== '\n') index++;
-      } else if (text.startsWith('<<', index) && text[index + 2] !== '<') {
-        const [match, dash, , delimiter] = /^<<(-?)[ \t]*(['"]?)([^\s'";&|()<>]+)\2/.exec(text.slice(index, index + 200)) ?? ['<<'];
+      } else if (text.startsWith('<<<', index)) {
+        endWord();
+        add('<<<');
+        endWord();
+        index += 3;
+      } else if (text.startsWith('<<', index)) {
+        const [match, dash, , delimiter] = /^<<(-?)[ \t]*\\?(['"]?)([^\s'";&|()<>]+)\2/.exec(text.slice(index, index + 200)) ?? ['<<'];
         endWord();
         if (delimiter) pending.push({ owner: current, delimiter, dash });
         index += match.length;
@@ -188,7 +193,7 @@ export function isReleaseCommand(line, cwd = process.cwd(), seen = new Set()) {
       return command !== undefined && !READ_ONLY_EAS.test(command);
     }
     if (program === 'testflight') return true; // `npx testflight` builds and submits.
-    if (program === 'fastlane') return args.length > 0 && !['--version', 'lanes', 'help'].includes(args[0]);
+    if (program === 'fastlane') return args.length > 0 && !['--version', '-v', 'lanes', 'help'].includes(args[0]);
     if (SHELLS.includes(program)) {
       const flag = args.findIndex((arg) => /^(?:-[a-z]*c|-command|\/c)$/i.test(arg));
       return inspectText(flag >= 0 ? args.slice(flag + 1).join(' ') : input);

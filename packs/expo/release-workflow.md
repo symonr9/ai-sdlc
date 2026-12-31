@@ -7,8 +7,8 @@ A release is ready when one exact commit has passing CI and an independent revie
 | [1. Choose the release type](#1-choose-the-release-type) | Agent proposes, person decides | The change is classed as a new binary or an over-the-air update |
 | [2. Prepare the candidate](#2-prepare-the-candidate) | Agent prepares, person approves the merge and tag | CI passes on the exact commit and preflight has no errors |
 | [3. Build](#3-build) | Person | Build IDs are in the release record |
-| [4. Test on devices](#4-test-on-devices) | Person, with a script from the agent | Every applicable case has a result for each platform |
-| [5. Submit and roll out](#5-submit-and-roll-out) | Person | The tested build is live to a small share of users |
+| [4. Upload and test on devices](#4-upload-and-test-on-devices) | Person, with a script from the agent | Every applicable case has a result for each platform |
+| [5. Release and roll out](#5-release-and-roll-out) | Person | The tested build is live to a small share of users |
 | [6. Watch and recover](#6-watch-and-recover) | Person, with analysis from the agent | The rollout reaches everyone, or is stopped and replaced |
 
 ## 1. Choose the release type
@@ -48,27 +48,29 @@ Record both build IDs and native build numbers. Avoid `--auto-submit` until the 
 
 If the build fails, find the first real error in the log and check the [failure catalog](failure-catalog.md). Later lines are often side effects. Reproduce the failure with a local check where possible, and add that check, because each failed cloud build costs a full cycle.
 
-## 4. Test on devices
+## 4. Upload and test on devices
 
-Unit tests, simulators, and web cannot show how the operating system treats permissions, notifications, background work, purchases, or signing. Test the production build itself through TestFlight and Google Play's internal track. A development build skips release-only steps such as Android release lint and code shrinking.
-
-- Start with an in-place upgrade over the last public release, using realistic data. This finds the failures that hurt existing users, and a clean install cannot.
-- Pick the cases that the change can affect, plus install, upgrade, and first launch every time.
-- Record the device, OS version, and build number with each result. Mark untested cases as **not run**. An agent never turns a passing unit test into a device pass.
-- Retest a fix on the new build. A result belongs to one build.
-
-## 5. Submit and roll out
-
-Submit the build that was tested, by its ID. `--latest` can pick up a newer build that nobody tested.
+A person uploads the exact builds from the release record to TestFlight and Google Play's internal track. This does not release them to the public. Use the build ID, because `--latest` can pick up a different build.
 
 ```sh
 eas submit --platform ios --profile production --id <ios-build-id>
 eas submit --platform android --profile production --id <android-build-id>
 ```
 
+Unit tests, simulators, and web cannot show how the operating system treats permissions, notifications, background work, purchases, or signing. Test the production build itself. A development build skips release-only steps such as Android release lint and code shrinking.
+
+- Start with an in-place upgrade over the last public release, using realistic data. This finds the failures that hurt existing users, and a clean install cannot.
+- Pick the cases that the change can affect, plus install, upgrade, and first launch every time.
+- Record the device, OS version, and build number with each result. Mark untested cases as **not run**. An agent never turns a passing unit test into a device pass.
+- Retest a fix on the new build. A result belongs to one build.
+
+## 5. Release and roll out
+
+Release the build that was tested. It is already in both stores, so do not upload it again.
+
 | Store | How the rollout works |
 | --- | --- |
-| **App Store** | The build arrives in TestFlight, and a person submits it for review. Turn on phased release for an update. It reaches 1%, 2%, 5%, 10%, 20%, 50%, and 100% of users with automatic updates over seven days, and can be paused for up to 30 days in total. Anyone can still update by hand. [Phased release](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/) |
+| **App Store** | A person submits the tested TestFlight build for App Review. Turn on phased release for an update. It reaches 1%, 2%, 5%, 10%, 20%, 50%, and 100% of users with automatic updates over seven days, and can be paused for up to 30 days in total. Anyone can still update by hand. [Phased release](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/) |
 | **Google Play** | Promote the tested build from the internal track to a staged production rollout, and raise the percentage by hand. Staged rollouts work for updates, not for an app's first release. [Staged rollouts](https://support.google.com/googleplay/android-developer/answer/6346149?hl=en) |
 
 An app's first release therefore goes to everyone at once, so spend longer in testing tracks before it. Google also requires new personal developer accounts to run a closed test, with at least 12 testers for 14 days in a row, before production opens. Plan for that early. [Testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465)

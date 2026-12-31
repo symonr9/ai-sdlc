@@ -228,3 +228,12 @@ test('build profiles that extend each other are refused', (t) => {
   const root = project(t, (f) => { f['eas.json'].build.base.extends = 'production'; });
   assert.throws(() => runPreflight(root), /extend each other/);
 });
+
+test('a large checkout is still searched for secrets', (t) => {
+  const root = project(t, (f) => { f['z.p8'] = 'synthetic'; });
+  // Add 9,000 long names to the index only, which is over Node's 1 MB default.
+  const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: root, input: '', encoding: 'utf8' }).trim();
+  const input = Array.from({ length: 9000 }, (_, index) => `100644 ${blob}\tfiles/${'a'.repeat(120)}${index}\n`).join('');
+  execFileSync('git', ['update-index', '--index-info'], { cwd: root, input });
+  assert.deepEqual(runPreflight(root).map((item) => item.id), ['tracked-secret', 'dirty-tree']);
+});
