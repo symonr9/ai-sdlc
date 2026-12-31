@@ -1,0 +1,43 @@
+# Copy to .github/workflows/verify.yml, then replace the last steps with the
+# checks named in the repository profile. This workflow never builds or submits.
+# Before relying on it, pin each action to a commit you have reviewed.
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Install scripts that patch node_modules must not change the lockfile.
+      - run: git diff --exit-code package-lock.json
+      - run: npx expo install --check
+      - run: npx expo-doctor@1.21.9
+      - name: Release preflight
+        run: |
+          npx expo config --json --type public > "$RUNNER_TEMP/expo-config.json"
+          node docs/ai-sdlc/packs/expo/scripts/expo-preflight.mjs --config "$RUNNER_TEMP/expo-config.json"
+      - run: npm run lint
+      # Generates the type files that Expo keeps out of Git.
+      - run: npx expo customize tsconfig.json
+      - run: npx tsc --noEmit
+      - run: npm test
