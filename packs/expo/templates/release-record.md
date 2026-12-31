@@ -1,6 +1,6 @@
 # Release record
 
-Copy this file for each release candidate. Leave a field as "not run" until there is evidence for it.
+Copy this file for each release candidate, and keep the open copy outside the checkout, such as in a release issue. A new file in the checkout stops a build that requires a clean commit. Leave a field as "not run" until there is evidence for it.
 
 ## Candidate
 
@@ -8,9 +8,10 @@ Copy this file for each release candidate. Leave a field as "not run" until ther
 | --- | --- |
 | Version and commit | |
 | CI result for that exact commit | Link |
+| Independent review of the integrated candidate | Link, reviewer, and open findings |
 | Build IDs and native build numbers | iOS, Android |
 | Build profile, EAS image, and Node version | |
-| Change type | New binary, or over-the-air update with its runtime version |
+| Change type | New binary, or over-the-air update with its channel, runtime version, and update group ID |
 | Previous release to compare against | Version, commit, and build numbers |
 | Who approved the build, the submission, and the rollout | |
 
@@ -38,8 +39,12 @@ Remove the cases that do not apply, and add one for each native feature the app 
 
 | Field | Value |
 | --- | --- |
-| Failed, blocked, and not-run cases | Impact and owner of each |
+| Gate decision | Passed, Failed, Pending, or Exception approved, as the [core](../../../core-workflows.md#gate-decisions-and-exceptions) defines them |
+| Exceptions | For each failed, blocked, or not-run required case: approver, reason, accepted risk, evidence, follow-up owner, and expiry |
+| Security and data checks on the release build | Permissions, entitlements, and stored data match what was reviewed |
 | Release decision, person, and date | |
 | Rollout stages and dates | |
 | Signals that stop the rollout | Crash rate, startup failures, or support reports, with the threshold for each |
 | Recovery | The exact action from the release workflow, and who takes it |
+| Check of the public version | Installed or updated from the store, with device and result |
+| Outcome | Fully released, halted, or replaced, with the date |
