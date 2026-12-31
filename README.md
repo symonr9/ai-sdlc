@@ -38,6 +38,7 @@ Before adopting it, run the disposable example in the skill. Check whether a fre
 | [Portable core](core-workflows.md) | How to plan, implement, review, threat-model, verify, release, and recover | A fresh reviewer checks every significant phase, against the exact candidate and acceptance criteria |
 | [Test-driven development and regressions](testing-and-regressions.md) | How to prove changed behavior, keep tests focused, and prevent repeat bugs | Extend a nearby regression test and show it fails on the baseline and passes with the fix |
 | [Technology packs](packs-and-adapters.md#technology-packs) | Guidance for validating a stack or capability | A Postgres pack covers actual runtime roles, upgrade migrations, and restore verification |
+| [Expo release pack](packs/expo/README.md) | A bundled pack for shipping Expo apps to the App Store and Google Play | Run the preflight checker before a cloud build, and record device results before a rollout |
 | [Tool adapters](packs-and-adapters.md#tool-adapters) | How to connect the workflow to a specific tool | Codex instruction files, independent reviewer roles, or a required CI check |
 | [Repository profile template](profile-template.md) | A place to map the shared workflow to local rules, checks, owners, and tools | Name the test command and who owns its result |
 | [Import and update procedure](composition-and-distribution.md) | How to copy, pin, override, update, and verify the toolkit | Review an update in a PR and run the affected local checks |
@@ -45,7 +46,7 @@ Before adopting it, run the disposable example in the skill. Check whether a fre
 
 The core covers [gate decisions and exceptions](core-workflows.md#gate-decisions-and-exceptions), [coding-agent permissions](core-workflows.md#coding-agent-permissions), and [dependency and vulnerability maintenance](core-workflows.md#dependency-maintenance-and-vulnerability-response).
 
-The toolkit includes Markdown guidance and a standalone Python example. Packs and adapters describe optional integrations that each repository can configure using its own tooling.
+The toolkit includes Markdown guidance, a standalone Python example, and an Expo release pack with Node scripts that need no packages. The other packs and adapters describe optional integrations that each repository can configure using its own tooling.
 
 ### Quick placement rule
 
