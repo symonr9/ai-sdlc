@@ -31,6 +31,7 @@ For [test-driven development and regression fixes](testing-and-regressions.md), 
 | --- | --- |
 | Allowed tools and environments | Repositories, paths, services, and operations agents may access for implementation, review, or scheduled jobs |
 | Data and credentials | Allowed data and destinations, fixture rules, and approved credential references. Keep credential values out of this profile |
+| Subagent orchestration | Allowed [patterns](subagent-orchestration.md), caps on parallel agents, attempts and review rounds, write scope for each lane, and models available for a council |
 | Actions requiring human approval | Protected actions, who can approve each one, and where authorization is checked and recorded |
 
 ## Dependency and vulnerability maintenance
