@@ -49,6 +49,7 @@ Then follow [Set it up](packs/expo/README.md#set-it-up) to add the CI workflow, 
 | Layer | Owns | Example |
 | --- | --- | --- |
 | [Portable core](core-workflows.md) | How to plan, implement, review, threat-model, verify, release, and recover | A fresh reviewer checks every significant phase, against the exact candidate and acceptance criteria |
+| [Subagent orchestration](subagent-orchestration.md) | When to add subagents and how to brief them, using five research-backed patterns | A read-only verifier in a fresh context checks the builder's candidate, and parallel lanes never write the same path |
 | [Test-driven development and regressions](testing-and-regressions.md) | How to prove changed behavior, keep tests focused, and prevent repeat bugs | Extend a nearby regression test and show it fails on the baseline and passes with the fix |
 | [Technology packs](packs-and-adapters.md#technology-packs) | Guidance for validating a stack or capability | A Postgres pack covers actual runtime roles, upgrade migrations, and restore verification |
 | [Expo release pack](packs/expo/README.md) | How to check, build, test, release, and recover an Expo app that uses EAS | Run the preflight checker before a cloud build, and record device results before a rollout |
